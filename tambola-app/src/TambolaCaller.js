@@ -83,7 +83,7 @@ const TambolaCaller = () => {
       {/* RIGHT PANEL */}
       <div className="panel">
         <h1 className="title">Tambola Caller 🎯</h1>
-<p style={{ fontSize: "14px", color: "gray" }}>
+<p style={{ fontSize: "14px", color: "0.7" }}>
   Created by Madhu Korada
 </p>
 
@@ -103,8 +103,9 @@ const TambolaCaller = () => {
         {/* SPEED */}
         <select onChange={(e) => setSpeed(Number(e.target.value))}>
           <option value={1000}>1 sec</option>
+          <option value={1500}>1.5 sec</option>
+          <option value={1800}>1.8 sec</option>
           <option value={2000}>2 sec</option>
-          <option value={3000}>3 sec</option>
         </select>
       </div>
 

@@ -1,8 +1,12 @@
+/* GLOBAL */
 body {
   margin: 0;
   font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #141e30, #243b55);
+  color: white;
 }
 
+/* MAIN CONTAINER */
 .container {
   display: flex;
   height: 100vh;
@@ -12,53 +16,117 @@ body {
 .grid {
   display: grid;
   grid-template-columns: repeat(10, 1fr);
-  gap: 6px;
+  gap: 10px;
   flex: 2;
-  padding: 10px;
-  background: #f5f5f5;
+  padding: 20px;
 }
 
+/* GRID CELLS */
 .cell {
-  background: #ddd;
+  background: rgba(255, 255, 255, 0.08);
   text-align: center;
-  padding: 10px;
-  border-radius: 6px;
+  padding: 12px;
+  border-radius: 10px;
   font-weight: bold;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(5px);
 }
 
+/* HOVER EFFECT */
+.cell:hover {
+  transform: scale(1.05);
+}
+
+/* CALLED NUMBER */
 .cell.called {
-  background: red;
+  background: linear-gradient(135deg, #ff416c, #ff4b2b);
   color: white;
+  box-shadow: 0 0 10px rgba(255, 75, 43, 0.7);
 }
 
 /* RIGHT PANEL */
 .panel {
   flex: 1;
-  padding: 20px;
+  padding: 30px;
   text-align: center;
-  background: #ffffff;
+  background: linear-gradient(135deg, #1f1c2c, #928dab);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-left: 2px solid rgba(255, 255, 255, 0.1);
 }
 
+/* TITLE */
 .title {
-  margin-bottom: 20px;
+  margin-bottom: 10px;
+  font-size: 28px;
 }
 
+/* CURRENT NUMBER */
 .current {
-  font-size: 80px;
+  font-size: 90px;
   margin: 20px 0;
-  color: #4caf50;
+  font-weight: bold;
+  background: linear-gradient(135deg, #00f260, #0575e6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
   animation: pop 0.3s ease;
 }
 
+/* ANIMATION */
 @keyframes pop {
-  0% { transform: scale(0.8); }
-  100% { transform: scale(1); }
+  0% { transform: scale(0.7); opacity: 0.5; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* BUTTONS */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
 .controls button {
-  margin: 5px;
-  padding: 10px 15px;
+  margin: 8px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 25px;
   cursor: pointer;
+  font-weight: bold;
+  color: white;
+  transition: all 0.3s ease;
+}
+
+/* BUTTON COLORS */
+.controls button:nth-child(1) {
+  background: linear-gradient(135deg, #36d1dc, #5b86e5);
+}
+.controls button:nth-child(2) {
+  background: linear-gradient(135deg, #11998e, #38ef7d);
+}
+.controls button:nth-child(3) {
+  background: linear-gradient(135deg, #ff512f, #dd2476);
+}
+.controls button:nth-child(4) {
+  background: linear-gradient(135deg, #8e2de2, #4a00e0);
+}
+.controls button:nth-child(5) {
+  background: linear-gradient(135deg, #f7971e, #ffd200);
+}
+
+/* BUTTON HOVER */
+.controls button:hover {
+  transform: translateY(-2px) scale(1.05);
+  opacity: 0.9;
+}
+
+/* SELECT DROPDOWN */
+select {
+  margin-top: 15px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
 }
 
 /* MODAL */
@@ -68,20 +136,42 @@ body {
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0,0,0,0.5);
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
+/* MODAL BOX */
 .modal-content {
-  background: white;
-  padding: 20px;
-  width: 300px;
-  margin: 100px auto;
+  background: linear-gradient(135deg, #232526, #414345);
+  padding: 25px;
+  border-radius: 15px;
   text-align: center;
+  width: 320px;
 }
 
+/* HISTORY */
 .history {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
+  gap: 8px;
   justify-content: center;
+  margin: 15px 0;
+}
+
+.history span {
+  background: rgba(255,255,255,0.1);
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+
+/* CLOSE BUTTON */
+.modal-content button {
+  background: linear-gradient(135deg, #ff416c, #ff4b2b);
+  border: none;
+  padding: 8px 15px;
+  border-radius: 20px;
+  color: white;
+  cursor: pointer;
 }
